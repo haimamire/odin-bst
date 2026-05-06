@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "odin-bst",
   "version": "1.0.0",
   "description": "",
   "main": "./src/index.js",
@@ -17,5 +17,25 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haimamire/odin-bst.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haimamire/odin-bst/issues"
+  },
+  "homepage": "https://github.com/haimamire/odin-bst#readme",
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.3.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.6.0",
+    "jest": "^30.3.0",
+    "prettier": "3.8.3"
+  }
 }
