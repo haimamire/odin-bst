@@ -111,14 +111,22 @@ describe("BST manipulation", () => {
       8, 3, 1, 5, 7, 67, 9, 23, 324, 6345,
     ]);
     tree.deleteItem(67);
-    expect(tree.printTraversal()).toEqual([
-      8, 3, 1, 5, 7, 23, 9, 324, 6345,
-    ]);
+    expect(tree.printTraversal()).toEqual([8, 3, 1, 5, 7, 23, 9, 324, 6345]);
   });
   test("deletes root item", () => {
-    // tree.deleteItem(8);
-    // expect(tree.printTraversal()).toEqual([
-    //   8, 3, 1, 5, 7, 23, 9, 324, 6345,
-    // ]);
-  })
+    tree.deleteItem(8);
+    expect(tree.printTraversal()).toEqual([
+      7, 4, 1, 3, 5, 67, 9, 23, 324, 6345,
+    ]);
+    tree.deleteItem(7);
+    expect(tree.printTraversal()).toEqual([5, 4, 1, 3, 67, 9, 23, 324, 6345]);
+
+    tree = Tree([1]);
+    tree.deleteItem(1);
+    expect(tree.printTraversal()).toBeNull();
+
+    tree = Tree([1, 2]);
+    tree.deleteItem(1);
+    expect(tree.printTraversal()).toEqual([2]);
+  });
 });

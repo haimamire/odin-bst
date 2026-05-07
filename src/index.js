@@ -81,6 +81,11 @@ export function Tree(array) {
       throw new TypeError("Value must be a number.");
     if (!includes(value)) return;
 
+    if (value === root.data) {
+      deleteRoot(value);
+      return;
+    }
+
     const { parent, childIsLeft } = getParent(value);
     const childPosition = childIsLeft ? "leftChild" : "rightChild";
     const itemToDelete = parent[childPosition];
@@ -93,11 +98,31 @@ export function Tree(array) {
         : itemToDelete.rightChild;
     } else {
       const largestLeftChild = getLargestNode(itemToDelete.leftChild);
+
       deleteItem(largestLeftChild.data);
 
-      largestLeftChild.leftChild = itemToDelete.leftChild;
-      largestLeftChild.rightChild = itemToDelete.rightChild;
+      Object.assign(largestLeftChild, {
+        leftChild: itemToDelete.leftChild,
+        rightChild: itemToDelete.rightChild,
+      });
       parent[childPosition] = largestLeftChild;
+    }
+  }
+
+  function deleteRoot(value) {
+    if (isLeaf(root)) {
+      root = null;
+    } else if (hasOneChild(root)) {
+      root = root.leftChild ? root.leftChild : root.rightChild;
+    } else {
+      const largestLeftChild = getLargestNode(root.leftChild);
+      deleteItem(largestLeftChild.data);
+
+      Object.assign(largestLeftChild, {
+        leftChild: root.leftChild,
+        rightChild: root.rightChild,
+      });
+      root = largestLeftChild;
     }
   }
 
@@ -137,7 +162,7 @@ export function Tree(array) {
   }
 
   function preorderTraversal(node, arr = []) {
-    if (!node) return;
+    if (!node) return null;
 
     arr.push(node.data);
     preorderTraversal(node.leftChild, arr);
@@ -179,7 +204,7 @@ export function Tree(array) {
 
 // const tree1 = Tree([1, 4, 6]);
 // const tree2 = Tree([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
-const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+// const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree1.printPretty();
 // tree2.printPretty();
 // tree3.printPretty();
