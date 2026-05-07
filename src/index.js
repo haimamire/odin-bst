@@ -37,7 +37,21 @@ export function Tree(array) {
     return newNode;
   }
 
-  function printTree() {
+  function printTraversal() {
+    return preorderTraversal(root);
+  }
+
+  function preorderTraversal(node, arr = []) {
+    if (node === null) return;
+
+    arr.push(node.data);
+    preorderTraversal(node.leftChild, arr);
+    preorderTraversal(node.rightChild, arr);
+
+    return arr;
+  }
+
+  function printPretty() {
     prettyPrint(root);
   }
 
@@ -52,13 +66,14 @@ export function Tree(array) {
   }
 
   return {
-    printTree,
+    printTraversal,
+    printPretty,
   };
 }
 
 const tree1 = Tree([1, 2, 3]);
 const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
 const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
-tree1.printTree();
-tree2.printTree();
-tree3.printTree();
+tree1.printPretty();
+tree2.printPretty();
+tree3.printPretty();
