@@ -92,6 +92,12 @@ export function Tree(array) {
         ? itemToDelete.leftChild
         : itemToDelete.rightChild;
     } else {
+      const largestLeftChild = getLargestNode(itemToDelete.leftChild);
+      deleteItem(largestLeftChild.data);
+
+      largestLeftChild.leftChild = itemToDelete.leftChild;
+      largestLeftChild.rightChild = itemToDelete.rightChild;
+      parent[childPosition] = largestLeftChild;
     }
   }
 
@@ -107,6 +113,12 @@ export function Tree(array) {
 
     if (value < node.data) return getParent(value, node.leftChild);
     else return getParent(value, node.rightChild);
+  }
+
+  function getLargestNode(currentNode = root) {
+    if (!currentNode.rightChild) return currentNode;
+
+    return getLargestNode(currentNode.rightChild);
   }
 
   function isLeaf(node) {
@@ -166,7 +178,7 @@ export function Tree(array) {
 }
 
 // const tree1 = Tree([1, 4, 6]);
-// const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
+// const tree2 = Tree([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
 const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree1.printPretty();
 // tree2.printPretty();
