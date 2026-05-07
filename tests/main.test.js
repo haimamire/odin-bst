@@ -87,17 +87,21 @@ describe("BST manipulation", () => {
       8, 4, 1, 3, 5, 67, 9, 23, 324, 6345,
     ]);
     tree.deleteItem(5);
-    expect(tree.printTraversal()).toEqual([
-      8, 4, 1, 3, 67, 9, 23, 324, 6345,
-    ]);
+    expect(tree.printTraversal()).toEqual([8, 4, 1, 3, 67, 9, 23, 324, 6345]);
     tree.deleteItem(3);
-    expect(tree.printTraversal()).toEqual([
-      8, 4, 1, 67, 9, 23, 324, 6345,
-    ]);
+    expect(tree.printTraversal()).toEqual([8, 4, 1, 67, 9, 23, 324, 6345]);
     tree.deleteItem(6345);
-    expect(tree.printTraversal()).toEqual([
-      8, 4, 1, 67, 9, 23, 324,
-    ]);
+    expect(tree.printTraversal()).toEqual([8, 4, 1, 67, 9, 23, 324]);
   });
-  
+
+  test("deletes an item with only one child", () => {
+    tree.deleteItem(5);
+    expect(tree.printTraversal()).toEqual([
+      8, 4, 1, 3, 7, 67, 9, 23, 324, 6345,
+    ]);
+    tree.deleteItem(324);
+    expect(tree.printTraversal()).toEqual([8, 4, 1, 3, 7, 67, 9, 23, 6345]);
+    tree.deleteItem(9);
+    expect(tree.printTraversal()).toEqual([8, 4, 1, 3, 7, 67, 23, 6345]);
+  });
 });

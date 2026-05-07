@@ -87,6 +87,11 @@ export function Tree(array) {
 
     if (isLeaf(itemToDelete)) {
       parent[childPosition] = null;
+    } else if (hasOneChild(itemToDelete)) {
+      parent[childPosition] = itemToDelete.leftChild
+        ? itemToDelete.leftChild
+        : itemToDelete.rightChild;
+    } else {
     }
   }
 
@@ -106,6 +111,13 @@ export function Tree(array) {
 
   function isLeaf(node) {
     return !node.leftChild && !node.rightChild;
+  }
+
+  function hasOneChild(node) {
+    return (
+      (node.leftChild && !node.rightChild) ||
+      (!node.leftChild && node.rightChild)
+    );
   }
 
   function printTraversal() {
@@ -158,5 +170,4 @@ export function Tree(array) {
 const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree1.printPretty();
 // tree2.printPretty();
-tree3.printPretty();
-tree3.deleteItem(67);
+// tree3.printPretty();
