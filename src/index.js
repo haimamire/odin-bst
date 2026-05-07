@@ -81,19 +81,31 @@ export function Tree(array) {
       throw new TypeError("Value must be a number.");
     if (!includes(value)) return;
 
-    const parent = getParent(value);
+    const { parent, childIsLeft } = getParent(value);
+    const childPosition = childIsLeft ? "leftChild" : "rightChild";
+    const itemToDelete = parent[childPosition];
+
+    if (isLeaf(itemToDelete)) {
+      parent[childPosition] = null;
+    }
   }
 
   function getParent(value, node = root) {
     if (node.leftChild) {
-      if (node.leftChild.data === value) return node;
+      if (node.leftChild.data === value)
+        return { parent: node, childIsLeft: true };
     }
     if (node.rightChild) {
-      if (node.rightChild.data === value) return node;
+      if (node.rightChild.data === value)
+        return { parent: node, childIsLeft: false };
     }
 
     if (value < node.data) return getParent(value, node.leftChild);
     else return getParent(value, node.rightChild);
+  }
+
+  function isLeaf(node) {
+    return !node.leftChild && !node.rightChild;
   }
 
   function printTraversal() {
@@ -114,14 +126,22 @@ export function Tree(array) {
     prettyPrint(root);
   }
 
-  function prettyPrint(node, prefix = "", isLeft = true) {
+  function prettyPrint(node, prefix = "", childIsLeft = true) {
     if (node === null || node === undefined) {
       return;
     }
 
-    prettyPrint(node.rightChild, `${prefix}${isLeft ? "│   " : "    "}`, false);
-    console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-    prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
+    prettyPrint(
+      node.rightChild,
+      `${prefix}${childIsLeft ? "│   " : "    "}`,
+      false,
+    );
+    console.log(`${prefix}${childIsLeft ? "└── " : "┌── "}${node.data}`);
+    prettyPrint(
+      node.leftChild,
+      `${prefix}${childIsLeft ? "    " : "│   "}`,
+      true,
+    );
   }
 
   return {
