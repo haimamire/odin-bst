@@ -76,6 +76,26 @@ export function Tree(array) {
     }
   }
 
+  function deleteItem(value) {
+    if (typeof value !== "number")
+      throw new TypeError("Value must be a number.");
+    if (!includes(value)) return;
+
+    const parent = getParent(value);
+  }
+
+  function getParent(value, node = root) {
+    if (node.leftChild) {
+      if (node.leftChild.data === value) return node;
+    }
+    if (node.rightChild) {
+      if (node.rightChild.data === value) return node;
+    }
+
+    if (value < node.data) return getParent(value, node.leftChild);
+    else return getParent(value, node.rightChild);
+  }
+
   function printTraversal() {
     return preorderTraversal(root);
   }
@@ -107,14 +127,16 @@ export function Tree(array) {
   return {
     includes,
     insert,
+    deleteItem,
     printTraversal,
     printPretty,
   };
 }
 
-// const tree1 = Tree([1, 2, 3]);
+// const tree1 = Tree([1, 4, 6]);
 // const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
 const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree1.printPretty();
 // tree2.printPretty();
-// tree3.printPretty();
+tree3.printPretty();
+tree3.deleteItem(67);
