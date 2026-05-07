@@ -1,7 +1,7 @@
 import { Tree } from "../src";
 
 describe("BST setup", () => {
-  test("throws error if not initialized using an array", () => {
+  test("throws error if not initialized using an initialArray", () => {
     expect(() => Tree()).toThrow();
     expect(() => Tree(1)).toThrow();
     expect(() => Tree(null)).toThrow();
@@ -25,8 +25,10 @@ describe("BST setup", () => {
 });
 
 describe("BST manipulation", () => {
-  const tree = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
-  beforeEach(() => {});
+  let tree;
+  beforeEach(() => {
+    tree = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+  });
 
   test("finds a specified value inside the tree", () => {
     expect(() => tree.includes()).toThrow();
@@ -42,5 +44,40 @@ describe("BST manipulation", () => {
     expect(tree.includes(6345)).toBeTruthy();
     expect(tree.includes(6344)).toBeFalsy();
     expect(tree.includes(-1)).toBeFalsy();
+  });
+
+  test("should not insert certain values", () => {
+    expect(() => tree.insert("1")).toThrow();
+    expect(() => tree.insert()).toThrow();
+    expect(() => tree.insert([])).toThrow();
+
+    const originalArr = tree.printTraversal();
+    tree.insert(8);
+    tree.insert(4);
+    tree.insert(6345);
+    expect(tree.printTraversal()).toEqual(originalArr);
+  });
+
+  test("inserts value in the correct place", () => {
+    tree.insert(6);
+    expect(tree.printTraversal()).toEqual([
+      8, 4, 1, 3, 5, 7, 6, 67, 9, 23, 324, 6345,
+    ]);
+    tree.insert(2);
+    expect(tree.printTraversal()).toEqual([
+      8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 324, 6345,
+    ]);
+    tree.insert(10);
+    expect(tree.printTraversal()).toEqual([
+      8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 10, 324, 6345,
+    ]);
+    tree.insert(68);
+    expect(tree.printTraversal()).toEqual([
+      8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 10, 324, 68, 6345,
+    ]);
+    tree.insert(6346);
+    expect(tree.printTraversal()).toEqual([
+      8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 10, 324, 68, 6345, 6346,
+    ]);
   });
 });

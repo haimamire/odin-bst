@@ -1,7 +1,7 @@
 export function Tree(array) {
   let root = initializeTree(array);
 
-  function Node(d, left, right) {
+  function Node(d, left = null, right = null) {
     let data = d;
     let leftChild = left;
     let rightChild = right;
@@ -45,11 +45,35 @@ export function Tree(array) {
   }
 
   function findValue(value, node = root) {
-    if (node === null) return;
+    if (!node) return;
     if (node.data === value) return node;
 
     if (value < node.data) return findValue(value, node.leftChild);
     else return findValue(value, node.rightChild);
+  }
+
+  function insert(value) {
+    if (typeof value !== "number")
+      throw new TypeError("Value must be a number.");
+    if (includes(value)) return;
+
+    insertAt(value);
+  }
+
+  function insertAt(value, node = root) {
+    if (value < node.data) {
+      if (node.leftChild === null) {
+        node.leftChild = Node(value);
+        return;
+      }
+      insertAt(value, node.leftChild);
+    } else {
+      if (node.rightChild === null) {
+        node.rightChild = Node(value);
+        return;
+      }
+      insertAt(value, node.rightChild);
+    }
   }
 
   function printTraversal() {
@@ -57,7 +81,7 @@ export function Tree(array) {
   }
 
   function preorderTraversal(node, arr = []) {
-    if (node === null) return;
+    if (!node) return;
 
     arr.push(node.data);
     preorderTraversal(node.leftChild, arr);
@@ -82,6 +106,7 @@ export function Tree(array) {
 
   return {
     includes,
+    insert,
     printTraversal,
     printPretty,
   };
@@ -89,7 +114,7 @@ export function Tree(array) {
 
 // const tree1 = Tree([1, 2, 3]);
 // const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
-// const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree1.printPretty();
 // tree2.printPretty();
 // tree3.printPretty();
