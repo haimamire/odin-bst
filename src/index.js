@@ -15,6 +15,7 @@ export function Tree(array) {
   function initializeTree(arr) {
     if (!Array.isArray(arr))
       throw new TypeError("The tree must be initialized with an array.");
+    if (arr.length <= 0) throw new Error("Array must not be empty");
 
     const sortedArr = arr.toSorted((a, b) => a - b);
     const uniqueSortedArr = sortedArr.filter(
@@ -24,9 +25,40 @@ export function Tree(array) {
     return buildTree(uniqueSortedArr, 0, uniqueSortedArr.length - 1);
   }
 
-  function buildTree(arr, start, end) {}
+  function buildTree(arr, start, end) {
+    if (start > end) return null;
 
-  return {};
+    const mid = Math.floor((start + end) / 2);
+    const newNode = Node(
+      arr[mid],
+      buildTree(arr, start, mid - 1),
+      buildTree(arr, mid + 1, end),
+    );
+    return newNode;
+  }
+
+  function printTree() {
+    prettyPrint(root);
+  }
+
+  function prettyPrint(node, prefix = "", isLeft = true) {
+    if (node === null || node === undefined) {
+      return;
+    }
+
+    prettyPrint(node.rightChild, `${prefix}${isLeft ? "│   " : "    "}`, false);
+    console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
+    prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
+  }
+
+  return {
+    printTree,
+  };
 }
 
-const tree = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+const tree1 = Tree([1, 2, 3]);
+const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
+const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+tree1.printTree();
+tree2.printTree();
+tree3.printTree();
