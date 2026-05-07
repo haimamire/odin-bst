@@ -37,6 +37,21 @@ export function Tree(array) {
     return newNode;
   }
 
+  function includes(value) {
+    if (typeof value !== "number")
+      throw new TypeError("Value must be a number.");
+
+    return findValue(value) === undefined ? false : true;
+  }
+
+  function findValue(value, node = root) {
+    if (node === null) return;
+    if (node.data === value) return node;
+
+    if (value < node.data) return findValue(value, node.leftChild);
+    else return findValue(value, node.rightChild);
+  }
+
   function printTraversal() {
     return preorderTraversal(root);
   }
@@ -66,14 +81,15 @@ export function Tree(array) {
   }
 
   return {
+    includes,
     printTraversal,
     printPretty,
   };
 }
 
-const tree1 = Tree([1, 2, 3]);
-const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
-const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
-tree1.printPretty();
-tree2.printPretty();
-tree3.printPretty();
+// const tree1 = Tree([1, 2, 3]);
+// const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
+// const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+// tree1.printPretty();
+// tree2.printPretty();
+// tree3.printPretty();
