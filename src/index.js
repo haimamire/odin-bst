@@ -41,7 +41,7 @@ export function Tree(array) {
     if (typeof value !== "number")
       throw new TypeError("Value must be a number.");
 
-    return findValue(value) === undefined ? false : true;
+    return !findValue(value) ? false : true;
   }
 
   function findValue(value, node = root) {
@@ -219,6 +219,24 @@ export function Tree(array) {
     callback(node.data);
   }
 
+  function height(value) {
+    if (typeof value !== "number")
+      throw new TypeError("Value must be a number.");
+
+    const targetNode = findValue(value);
+    if (!targetNode) return;
+
+    return getHeight(targetNode);
+  }
+
+  function getHeight(node = root) {
+    if (!node) return 0;
+    const leftHeight = getHeight(node.leftChild);
+    const rightHeight = getHeight(node.rightChild);
+
+    return leftHeight > rightHeight ? leftHeight + 1 : rightHeight + 1;
+  }
+
   function printPreOrderTraversal() {
     if (!root) return null;
 
@@ -257,6 +275,7 @@ export function Tree(array) {
     inOrderForEach,
     preOrderForEach,
     postOrderForEach,
+    height,
     printPreOrderTraversal,
     printPretty,
   };

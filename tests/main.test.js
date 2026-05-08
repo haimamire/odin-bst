@@ -196,4 +196,17 @@ describe("BST manipulation", () => {
     tree.postOrderForEach((data) => arr.push(data));
     expect(arr).toEqual([3, 1, 7, 5, 4, 23, 9, 6345, 324, 67, 8]);
   });
+
+  test("returns the height of the node", () => {
+    expect(tree.height(6)).toBeUndefined();
+
+    expect(tree.height(4)).toBe(3);
+    expect(tree.height(8)).toBe(4);
+    expect(tree.height(1)).toBe(2);
+    expect(tree.height(3)).toBe(1);
+    expect(tree.height(67)).toBe(3);
+
+    tree.insert(7.5);
+    expect(tree.height(4)).toBe(4);
+  });
 });
