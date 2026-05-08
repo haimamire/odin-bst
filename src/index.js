@@ -265,6 +265,14 @@ export function Tree(array) {
     return isBalanced(node.leftChild) && isBalanced(node.rightChild);
   }
 
+  function rebalance() {
+    if (isBalanced()) return;
+
+    const arr = [];
+    inOrderForEach((data) => arr.push(data));
+    root = initializeTree(arr);
+  }
+
   function printPreOrderTraversal() {
     if (!root) return null;
 
@@ -306,13 +314,14 @@ export function Tree(array) {
     height,
     depth,
     isBalanced,
+    rebalance,
     printPreOrderTraversal,
     printPretty,
   };
 }
 
-// const tree1 = Tree([1, 4, 6]);
-// const tree2 = Tree([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+// const tree1 = Tree([0]);
+// const tree2 = Tree([-3, 0, 2, 3, 1, -1, -2]);
 // const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree1.printPretty();
 // tree2.printPretty();

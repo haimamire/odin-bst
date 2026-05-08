@@ -236,4 +236,17 @@ describe("BST manipulation", () => {
     tree.insert(-3);
     expect(tree.isBalanced()).toBeFalsy();
   });
+
+  test("checks if the tree is rebalanced correctly", () => {
+    tree = Tree([0]);
+    tree.insert(1);
+    tree.insert(2);
+    tree.insert(3);
+    tree.insert(-1);
+    tree.insert(-2);
+    tree.insert(-3);
+    tree.rebalance();
+    expect(tree.isBalanced()).toBeTruthy();
+    expect(tree.printPreOrderTraversal()).toEqual([0, -2, -3, -1, 2, 1, 3]);
+  });
 });
