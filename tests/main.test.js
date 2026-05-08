@@ -113,6 +113,7 @@ describe("BST manipulation", () => {
     tree.deleteItem(67);
     expect(tree.printTraversal()).toEqual([8, 3, 1, 5, 7, 23, 9, 324, 6345]);
   });
+
   test("deletes root item", () => {
     tree.deleteItem(8);
     expect(tree.printTraversal()).toEqual([
@@ -128,5 +129,41 @@ describe("BST manipulation", () => {
     tree = Tree([1, 2]);
     tree.deleteItem(1);
     expect(tree.printTraversal()).toEqual([2]);
+  });
+
+  test("doesn't accept anything that is not a callback", () => {
+    expect(() => {
+      tree.levelOrderForEach();
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach(1);
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach("");
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach([]);
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach({});
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach(null);
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach(undefined);
+    }).toThrow();
+    expect(() => {
+      tree.levelOrderForEach(() => {});
+    }).not.toThrow();
+    expect(() => {
+      tree.levelOrderForEach(function() {});
+    }).not.toThrow();
+  });
+
+  test("returns an array of the values in level order", () => {
+    const arr = [];
+    tree.levelOrderForEach((data) => arr.push(data));
+    expect(arr).toEqual([8, 4, 67, 1, 5, 9, 324, 3, 7, 23, 6345]);
   });
 });

@@ -82,7 +82,7 @@ export function Tree(array) {
     if (!includes(value)) return;
 
     if (value === root.data) {
-      deleteRoot(value);
+      deleteRoot();
       return;
     }
 
@@ -109,7 +109,7 @@ export function Tree(array) {
     }
   }
 
-  function deleteRoot(value) {
+  function deleteRoot() {
     if (isLeaf(root)) {
       root = null;
     } else if (hasOneChild(root)) {
@@ -157,6 +157,23 @@ export function Tree(array) {
     );
   }
 
+  function levelOrderForEach(callback) {
+    if (typeof callback !== "function")
+      throw new Error("A callback is required.");
+
+    const queue = [root];
+    let currentNode;
+    while (true) {
+      currentNode = queue.shift();
+      callback(currentNode.data);
+
+      if (currentNode.leftChild) queue.push(currentNode.leftChild);
+      if (currentNode.rightChild) queue.push(currentNode.rightChild);
+
+      if (queue.length <= 0) break;
+    }
+  }
+
   function printTraversal() {
     return preorderTraversal(root);
   }
@@ -197,6 +214,7 @@ export function Tree(array) {
     includes,
     insert,
     deleteItem,
+    levelOrderForEach,
     printTraversal,
     printPretty,
   };
@@ -208,3 +226,4 @@ export function Tree(array) {
 // tree1.printPretty();
 // tree2.printPretty();
 // tree3.printPretty();
+// tree3.levelOrderForEach((data) => console.log(data));
