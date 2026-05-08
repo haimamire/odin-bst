@@ -254,6 +254,17 @@ export function Tree(array) {
     else return getDepth(value, node.rightChild) + 1;
   }
 
+  function isBalanced(node = root) {
+    if (!node) return true;
+
+    const heightDifference = Math.abs(
+      getHeight(node.leftChild) - getHeight(node.rightChild),
+    );
+    if (heightDifference > 1) return false;
+
+    return isBalanced(node.leftChild) && isBalanced(node.rightChild);
+  }
+
   function printPreOrderTraversal() {
     if (!root) return null;
 
@@ -294,6 +305,7 @@ export function Tree(array) {
     postOrderForEach,
     height,
     depth,
+    isBalanced,
     printPreOrderTraversal,
     printPretty,
   };
@@ -305,4 +317,3 @@ export function Tree(array) {
 // tree1.printPretty();
 // tree2.printPretty();
 // tree3.printPretty();
-// tree3.levelOrderForEach((data) => console.log(data));

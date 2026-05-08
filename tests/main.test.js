@@ -220,4 +220,20 @@ describe("BST manipulation", () => {
     tree.insert(7.5);
     expect(tree.depth(7.5)).toBe(4);
   });
+
+  test("checks if the tree is balanced", () => {
+    expect(tree.isBalanced()).toBeTruthy();
+    tree.insert(7.5);
+    expect(tree.isBalanced()).toBeFalsy();
+
+    tree = Tree([0]);
+    expect(tree.isBalanced()).toBeTruthy();
+    tree.insert(1);
+    tree.insert(2);
+    tree.insert(3);
+    tree.insert(-1);
+    tree.insert(-2);
+    tree.insert(-3);
+    expect(tree.isBalanced()).toBeFalsy();
+  });
 });
