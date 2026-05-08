@@ -16,9 +16,9 @@ describe("BST setup", () => {
     const tree2 = Tree([1, 2, 3, 4, 5, 6, 7]);
     const tree3 = Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 
-    expect(tree1.printTraversal()).toEqual([2, 1, 3]);
-    expect(tree2.printTraversal()).toEqual([4, 2, 1, 3, 6, 5, 7]);
-    expect(tree3.printTraversal()).toEqual([
+    expect(tree1.printPreOrderTraversal()).toEqual([2, 1, 3]);
+    expect(tree2.printPreOrderTraversal()).toEqual([4, 2, 1, 3, 6, 5, 7]);
+    expect(tree3.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 5, 7, 67, 9, 23, 324, 6345,
     ]);
   });
@@ -51,84 +51,96 @@ describe("BST manipulation", () => {
     expect(() => tree.insert()).toThrow();
     expect(() => tree.insert([])).toThrow();
 
-    const originalArr = tree.printTraversal();
+    const originalArr = tree.printPreOrderTraversal();
     tree.insert(8);
     tree.insert(4);
     tree.insert(6345);
-    expect(tree.printTraversal()).toEqual(originalArr);
+    expect(tree.printPreOrderTraversal()).toEqual(originalArr);
   });
 
   test("inserts value in the correct place", () => {
     tree.insert(6);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 5, 7, 6, 67, 9, 23, 324, 6345,
     ]);
     tree.insert(2);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 324, 6345,
     ]);
     tree.insert(10);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 10, 324, 6345,
     ]);
     tree.insert(68);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 10, 324, 68, 6345,
     ]);
     tree.insert(6346);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 2, 5, 7, 6, 67, 9, 23, 10, 324, 68, 6345, 6346,
     ]);
   });
 
   test("deletes a leaf item", () => {
     tree.deleteItem(7);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 5, 67, 9, 23, 324, 6345,
     ]);
     tree.deleteItem(5);
-    expect(tree.printTraversal()).toEqual([8, 4, 1, 3, 67, 9, 23, 324, 6345]);
+    expect(tree.printPreOrderTraversal()).toEqual([
+      8, 4, 1, 3, 67, 9, 23, 324, 6345,
+    ]);
     tree.deleteItem(3);
-    expect(tree.printTraversal()).toEqual([8, 4, 1, 67, 9, 23, 324, 6345]);
+    expect(tree.printPreOrderTraversal()).toEqual([
+      8, 4, 1, 67, 9, 23, 324, 6345,
+    ]);
     tree.deleteItem(6345);
-    expect(tree.printTraversal()).toEqual([8, 4, 1, 67, 9, 23, 324]);
+    expect(tree.printPreOrderTraversal()).toEqual([8, 4, 1, 67, 9, 23, 324]);
   });
 
   test("deletes an item with only one child", () => {
     tree.deleteItem(5);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 4, 1, 3, 7, 67, 9, 23, 324, 6345,
     ]);
     tree.deleteItem(324);
-    expect(tree.printTraversal()).toEqual([8, 4, 1, 3, 7, 67, 9, 23, 6345]);
+    expect(tree.printPreOrderTraversal()).toEqual([
+      8, 4, 1, 3, 7, 67, 9, 23, 6345,
+    ]);
     tree.deleteItem(9);
-    expect(tree.printTraversal()).toEqual([8, 4, 1, 3, 7, 67, 23, 6345]);
+    expect(tree.printPreOrderTraversal()).toEqual([
+      8, 4, 1, 3, 7, 67, 23, 6345,
+    ]);
   });
 
   test("deletes an item with two children", () => {
     tree.deleteItem(4);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       8, 3, 1, 5, 7, 67, 9, 23, 324, 6345,
     ]);
     tree.deleteItem(67);
-    expect(tree.printTraversal()).toEqual([8, 3, 1, 5, 7, 23, 9, 324, 6345]);
+    expect(tree.printPreOrderTraversal()).toEqual([
+      8, 3, 1, 5, 7, 23, 9, 324, 6345,
+    ]);
   });
 
   test("deletes root item", () => {
     tree.deleteItem(8);
-    expect(tree.printTraversal()).toEqual([
+    expect(tree.printPreOrderTraversal()).toEqual([
       7, 4, 1, 3, 5, 67, 9, 23, 324, 6345,
     ]);
     tree.deleteItem(7);
-    expect(tree.printTraversal()).toEqual([5, 4, 1, 3, 67, 9, 23, 324, 6345]);
+    expect(tree.printPreOrderTraversal()).toEqual([
+      5, 4, 1, 3, 67, 9, 23, 324, 6345,
+    ]);
 
     tree = Tree([1]);
     tree.deleteItem(1);
-    expect(tree.printTraversal()).toBeNull();
+    expect(tree.printPreOrderTraversal()).toBeNull();
 
     tree = Tree([1, 2]);
     tree.deleteItem(1);
-    expect(tree.printTraversal()).toEqual([2]);
+    expect(tree.printPreOrderTraversal()).toEqual([2]);
   });
 
   test("doesn't accept anything that is not a callback", () => {
@@ -157,7 +169,7 @@ describe("BST manipulation", () => {
       tree.levelOrderForEach(() => {});
     }).not.toThrow();
     expect(() => {
-      tree.levelOrderForEach(function() {});
+      tree.levelOrderForEach(function () {});
     }).not.toThrow();
   });
 
@@ -165,5 +177,11 @@ describe("BST manipulation", () => {
     const arr = [];
     tree.levelOrderForEach((data) => arr.push(data));
     expect(arr).toEqual([8, 4, 67, 1, 5, 9, 324, 3, 7, 23, 6345]);
+  });
+
+  test("returns an array of the values in pre order traversal", () => {
+    const arr = [];
+    tree.preOrderForEach((data) => arr.push(data));
+    expect(arr).toEqual([8, 4, 1, 3, 5, 7, 67, 9, 23, 324, 6345]);
   });
 });

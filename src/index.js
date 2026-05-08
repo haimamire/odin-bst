@@ -174,18 +174,27 @@ export function Tree(array) {
     }
   }
 
-  function printTraversal() {
-    return preorderTraversal(root);
+  function preOrderForEach(callback) {
+    if (typeof callback !== "function")
+      throw new Error("A callback is required.");
+
+    preOrderTraversal(callback);
   }
 
-  function preorderTraversal(node, arr = []) {
+  function printPreOrderTraversal() {
+    if (!root) return null;
+
+    const arr = [];
+    preOrderTraversal((data) => arr.push(data));
+    return arr;
+  }
+
+  function preOrderTraversal(callback, node = root) {
     if (!node) return null;
 
-    arr.push(node.data);
-    preorderTraversal(node.leftChild, arr);
-    preorderTraversal(node.rightChild, arr);
-
-    return arr;
+    callback(node.data);
+    preOrderTraversal(callback, node.leftChild);
+    preOrderTraversal(callback, node.rightChild);
   }
 
   function printPretty() {
@@ -215,7 +224,8 @@ export function Tree(array) {
     insert,
     deleteItem,
     levelOrderForEach,
-    printTraversal,
+    preOrderForEach,
+    printPreOrderTraversal,
     printPretty,
   };
 }
