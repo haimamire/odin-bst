@@ -190,4 +190,10 @@ describe("BST manipulation", () => {
     tree.inOrderForEach((data) => arr.push(data));
     expect(arr).toEqual([1, 3, 4, 5, 7, 8, 9, 23, 67, 324, 6345]);
   });
+
+  test("returns an array of the values using post order traversal", () => {
+    const arr = [];
+    tree.postOrderForEach((data) => arr.push(data));
+    expect(arr).toEqual([3, 1, 7, 5, 4, 23, 9, 6345, 324, 67, 8]);
+  });
 });

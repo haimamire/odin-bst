@@ -204,11 +204,26 @@ export function Tree(array) {
     inOrderTraversal(callback, node.rightChild);
   }
 
+  function postOrderForEach(callback) {
+    if (typeof callback !== "function")
+      throw new Error("A callback is required.");
+
+    postOrderTraversal(callback);
+  }
+
+  function postOrderTraversal(callback, node = root) {
+    if (!node) return null;
+
+    postOrderTraversal(callback, node.leftChild);
+    postOrderTraversal(callback, node.rightChild);
+    callback(node.data);
+  }
+
   function printPreOrderTraversal() {
     if (!root) return null;
 
     const arr = [];
-    preOrderTraversal((data) => arr.push(data));
+    preOrderForEach((data) => arr.push(data));
     return arr;
   }
 
@@ -241,7 +256,7 @@ export function Tree(array) {
     levelOrderForEach,
     inOrderForEach,
     preOrderForEach,
-    // postOrderForEach,
+    postOrderForEach,
     printPreOrderTraversal,
     printPretty,
   };
