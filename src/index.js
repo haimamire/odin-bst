@@ -181,20 +181,35 @@ export function Tree(array) {
     preOrderTraversal(callback);
   }
 
-  function printPreOrderTraversal() {
-    if (!root) return null;
-
-    const arr = [];
-    preOrderTraversal((data) => arr.push(data));
-    return arr;
-  }
-
   function preOrderTraversal(callback, node = root) {
     if (!node) return null;
 
     callback(node.data);
     preOrderTraversal(callback, node.leftChild);
     preOrderTraversal(callback, node.rightChild);
+  }
+
+  function inOrderForEach(callback) {
+    if (typeof callback !== "function")
+      throw new Error("A callback is required.");
+
+    inOrderTraversal(callback);
+  }
+
+  function inOrderTraversal(callback, node = root) {
+    if (!node) return null;
+
+    inOrderTraversal(callback, node.leftChild);
+    callback(node.data);
+    inOrderTraversal(callback, node.rightChild);
+  }
+
+  function printPreOrderTraversal() {
+    if (!root) return null;
+
+    const arr = [];
+    preOrderTraversal((data) => arr.push(data));
+    return arr;
   }
 
   function printPretty() {
@@ -224,7 +239,9 @@ export function Tree(array) {
     insert,
     deleteItem,
     levelOrderForEach,
+    inOrderForEach,
     preOrderForEach,
+    // postOrderForEach,
     printPreOrderTraversal,
     printPretty,
   };

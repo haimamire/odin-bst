@@ -173,15 +173,21 @@ describe("BST manipulation", () => {
     }).not.toThrow();
   });
 
-  test("returns an array of the values in level order", () => {
+  test("returns an array of the values using level order traversal", () => {
     const arr = [];
     tree.levelOrderForEach((data) => arr.push(data));
     expect(arr).toEqual([8, 4, 67, 1, 5, 9, 324, 3, 7, 23, 6345]);
   });
 
-  test("returns an array of the values in pre order traversal", () => {
+  test("returns an array of the values using pre order traversal", () => {
     const arr = [];
     tree.preOrderForEach((data) => arr.push(data));
     expect(arr).toEqual([8, 4, 1, 3, 5, 7, 67, 9, 23, 324, 6345]);
+  });
+
+  test("returns an array of the values using in order traversal", () => {
+    const arr = [];
+    tree.inOrderForEach((data) => arr.push(data));
+    expect(arr).toEqual([1, 3, 4, 5, 7, 8, 9, 23, 67, 324, 6345]);
   });
 });
