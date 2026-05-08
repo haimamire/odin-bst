@@ -200,13 +200,24 @@ describe("BST manipulation", () => {
   test("returns the height of the node", () => {
     expect(tree.height(6)).toBeUndefined();
 
-    expect(tree.height(4)).toBe(3);
-    expect(tree.height(8)).toBe(4);
-    expect(tree.height(1)).toBe(2);
-    expect(tree.height(3)).toBe(1);
-    expect(tree.height(67)).toBe(3);
+    expect(tree.height(4)).toBe(2);
+    expect(tree.height(8)).toBe(3);
+    expect(tree.height(1)).toBe(1);
+    expect(tree.height(3)).toBe(0);
+    expect(tree.height(67)).toBe(2);
 
     tree.insert(7.5);
-    expect(tree.height(4)).toBe(4);
+    expect(tree.height(4)).toBe(3);
+  });
+
+  test("returns the depth of the node", () => {
+    expect(tree.depth(6)).toBeUndefined();
+
+    expect(tree.depth(4)).toBe(1);
+    expect(tree.depth(8)).toBe(0);
+    expect(tree.depth(7)).toBe(3);
+
+    tree.insert(7.5);
+    expect(tree.depth(7.5)).toBe(4);
   });
 });

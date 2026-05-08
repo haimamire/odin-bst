@@ -230,11 +230,28 @@ export function Tree(array) {
   }
 
   function getHeight(node = root) {
-    if (!node) return 0;
+    if (!node) return -1;
     const leftHeight = getHeight(node.leftChild);
     const rightHeight = getHeight(node.rightChild);
 
     return leftHeight > rightHeight ? leftHeight + 1 : rightHeight + 1;
+  }
+
+  function depth(value) {
+    if (typeof value !== "number")
+      throw new TypeError("Value must be a number.");
+
+    const targetNode = findValue(value);
+    if (!targetNode) return;
+
+    return getDepth(targetNode.data);
+  }
+
+  function getDepth(value, node = root) {
+    if (node.data === value) return 0;
+
+    if (value < node.data) return getDepth(value, node.leftChild) + 1;
+    else return getDepth(value, node.rightChild) + 1;
   }
 
   function printPreOrderTraversal() {
@@ -276,6 +293,7 @@ export function Tree(array) {
     preOrderForEach,
     postOrderForEach,
     height,
+    depth,
     printPreOrderTraversal,
     printPretty,
   };
