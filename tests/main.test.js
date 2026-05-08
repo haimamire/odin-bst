@@ -1,4 +1,4 @@
-import { Tree } from "../src";
+import { Tree } from "../src/bst";
 
 describe("BST setup", () => {
   test("throws error if not initialized using an initialArray", () => {
